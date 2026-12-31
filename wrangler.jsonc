@@ -1,0 +1,9 @@
+{
+  "name": "seo-company",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

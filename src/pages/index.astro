@@ -1,0 +1,49 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LandingPage from '../components/LandingPage';
+import dashboardSource from '../assets/96ded28814f82a27-image_02e99a0b479a.webp';
+import teamSource from '../assets/9550552f4fca1e80-image_bc10d14bb6f4.webp';
+import magnifySource from '../assets/56d1ebec0dd49361-image_9de52b9be838.webp';
+
+const dashboardImg = await getImage({
+  src: dashboardSource,
+  widths: [640, 960, 1280, 1600],
+  sizes: '(min-width: 1152px) 1152px, 100vw',
+  format: 'webp',
+  quality: 78,
+});
+
+const teamImg = await getImage({
+  src: teamSource,
+  widths: [480, 768, 1024],
+  sizes: '(min-width: 1024px) 560px, 100vw',
+  format: 'webp',
+  quality: 76,
+});
+
+const magnifyImg = await getImage({
+  src: magnifySource,
+  widths: [480, 768, 1024],
+  sizes: '(min-width: 1024px) 480px, 100vw',
+  format: 'webp',
+  quality: 76,
+});
+---
+<BaseLayout>
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    href={dashboardImg.src}
+    imagesrcset={dashboardImg.srcSet.attribute}
+    imagesizes="(min-width: 1152px) 1152px, 100vw"
+    fetchpriority="high"
+  />
+  <LandingPage
+    client:load
+    dashboardImg={{ src: dashboardImg.src, srcSet: dashboardImg.srcSet.attribute, sizes: '(min-width: 1152px) 1152px, 100vw', width: dashboardSource.width, height: dashboardSource.height }}
+    teamImg={{ src: teamImg.src, srcSet: teamImg.srcSet.attribute, sizes: '(min-width: 1024px) 560px, 100vw', width: teamSource.width, height: teamSource.height }}
+    magnifyImg={{ src: magnifyImg.src, srcSet: magnifyImg.srcSet.attribute, sizes: '(min-width: 1024px) 480px, 100vw', width: magnifySource.width, height: magnifySource.height }}
+  />
+</BaseLayout>

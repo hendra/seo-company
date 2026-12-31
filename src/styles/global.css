@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f8f2;
+  --surface: #ffffff;
+  --surface2: #eef6e1;
+  --ink: #17231b;
+  --muted: #5e6f62;
+  --line: #e2e8da;
+  --lime: #4a8a22;
+  --violet: #6f5bd0;
+  --violet-deep: #5b4bc4;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+::selection {
+  background: #c6f24e;
+  color: #17231b;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rise {
+  animation: rise .7s ease both;
+}
+
+input[type=range] {
+  accent-color: var(--lime);
+}
+
+/* Accessibility: visible on keyboard focus only */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--lime);
+  border-radius: 0.5rem;
+  z-index: 1000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+  .marquee-track { animation: none; }
+}

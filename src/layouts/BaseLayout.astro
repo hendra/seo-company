@@ -1,0 +1,183 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const site = Astro.site ?? new URL('https://rankrise.com');
+const {
+  title = 'RankRise | SEO, AEO, GEO & CTR Agency',
+  description = 'RankRise helps businesses rank on Google, win featured answers, and get cited by AI assistants, then turn that visibility into enquiries and sales.',
+  canonicalPath = '/',
+  ogImage = '/assets/96ded28814f82a27-image_02e99a0b479a.webp',
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(canonicalPath, site).toString();
+const ogImageUrl = new URL(ogImage, site).toString();
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'RankRise',
+  url: site.toString(),
+  description,
+  image: ogImageUrl,
+  areaServed: 'Worldwide',
+  serviceType: ['SEO', 'AEO', 'GEO', 'CTR optimisation'],
+  knowsAbout: [
+    'Search Engine Optimisation',
+    'Answer Engine Optimisation',
+    'Generative Engine Optimisation',
+    'Click-Through Optimisation',
+    'Technical SEO',
+    'AI search visibility',
+  ],
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'RankRise',
+  url: site.toString(),
+  description,
+  publisher: {
+    '@type': 'Organization',
+    name: 'RankRise',
+    url: site.toString(),
+  },
+};
+
+const services = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: [
+    {
+      '@type': 'Service',
+      position: 1,
+      name: 'Search Engine Optimisation',
+      serviceType: 'SEO',
+      description: 'Technical fixes, keyword strategy and content built around real search intent — so your pages climb Google and stay there.',
+      provider: { '@type': 'Organization', name: 'RankRise' },
+    },
+    {
+      '@type': 'Service',
+      position: 2,
+      name: 'Answer Engine Optimisation',
+      serviceType: 'AEO',
+      description: 'Structured, direct answers formatted for featured snippets, voice search and AI overviews — the places clicks now start.',
+      provider: { '@type': 'Organization', name: 'RankRise' },
+    },
+    {
+      '@type': 'Service',
+      position: 3,
+      name: 'Generative Engine Optimisation',
+      serviceType: 'GEO',
+      description: 'ChatGPT, Gemini and Perplexity recommend brands they can verify. We make your business the source they quote.',
+      provider: { '@type': 'Organization', name: 'RankRise' },
+    },
+    {
+      '@type': 'Service',
+      position: 4,
+      name: 'Click-Through Optimisation',
+      serviceType: 'CTR',
+      description: 'Titles, descriptions and rich results tested and refined so more of the people who see you actually click through.',
+      provider: { '@type': 'Organization', name: 'RankRise' },
+    },
+  ],
+};
+
+const faqPage = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How long before SEO shows results?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Most sites see movement in 6–12 weeks, with compounding gains from month four. Technical fixes and CTR work often lift clicks sooner, while content and links build the long-term lead.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What is the difference between SEO, AEO and GEO?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: "SEO gets you ranked in Google's results. AEO gets you chosen as the direct answer in snippets and voice search. GEO gets you cited and recommended inside AI assistants like ChatGPT and Gemini. We run all three together.",
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Do you guarantee first place on Google?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No honest agency can — Google controls the results. What we guarantee is transparent work, a clear roadmap, and reporting tied to traffic and enquiries, not vanity metrics.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What do you need from us to start?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Access to your website and analytics, plus 30 minutes to talk about your customers. We handle the research, fixes, content and reporting from there.',
+      },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <meta name="googlebot" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f7f8f2" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="author" content="RankRise" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RankRise" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content="RankRise SEO analytics dashboard showing search growth" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Performance: fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    />
+
+    <slot name="head" />
+
+    <!-- Structured data (AEO/GEO) -->
+    <script type="application/ld+json" set:html={JSON.stringify(organization)} />
+    <script type="application/ld+json" set:html={JSON.stringify(website)} />
+    <script type="application/ld+json" set:html={JSON.stringify(services)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqPage)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <slot />
+  </body>
+</html>
