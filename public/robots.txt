@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rankrise.com/sitemap-index.xml
+Sitemap: https://seo-company.nicholash3ndra.workers.dev/sitemap-index.xml

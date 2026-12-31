@@ -23,14 +23,14 @@ const SERVICES = [
     id: "seo", icon: Search, code: "01 / SEO",
     name: "Search Engine Optimisation",
     headline: "Rank where buyers are already looking.",
-    body: "Technical fixes, keyword strategy and content built around real search intent — so your pages climb Google and stay there.",
+    body: "Technical fixes, keyword strategy and content built around real search intent, so your pages climb Google and stay there.",
     points: ["Technical audit & site fixes", "Keyword & competitor research", "On-page optimisation", "Authority link building"],
   },
   {
     id: "aeo", icon: Sparkles, code: "02 / AEO",
     name: "Answer Engine Optimisation",
     headline: "Be the answer, not just a result.",
-    body: "Structured, direct answers formatted for featured snippets, voice search and AI overviews — the places clicks now start.",
+    body: "Structured, direct answers formatted for featured snippets, voice search and AI overviews, the places clicks now start.",
     points: ["Snippet & FAQ structuring", "Schema markup", "Question-led content", "Voice-search readiness"],
   },
   {
@@ -61,7 +61,7 @@ const DELIVERABLES = [
 const PROCESS = [
   { n: "01", title: "Audit", body: "We crawl your site, study competitors and map every gap between you and page one." },
   { n: "02", title: "Strategy", body: "A prioritised roadmap: quick wins first, then the content and authority that compound." },
-  { n: "03", title: "Execute", body: "Fixes, content and links shipped every month — no six-month silence, no jargon decks." },
+  { n: "03", title: "Execute", body: "Fixes, content and links shipped every month: no six-month silence, no jargon decks." },
   { n: "04", title: "Grow", body: "Rankings, traffic and enquiries tracked in one clear report. Then we push further." },
 ];
 
@@ -74,7 +74,7 @@ const PACKAGES = [
 const FAQS = [
   { q: "How long before SEO shows results?", a: "Most sites see movement in 6–12 weeks, with compounding gains from month four. Technical fixes and CTR work often lift clicks sooner, while content and links build the long-term lead." },
   { q: "What is the difference between SEO, AEO and GEO?", a: "SEO gets you ranked in Google's results. AEO gets you chosen as the direct answer in snippets and voice search. GEO gets you cited and recommended inside AI assistants like ChatGPT and Gemini. We run all three together." },
-  { q: "Do you guarantee first place on Google?", a: "No honest agency can — Google controls the results. What we guarantee is transparent work, a clear roadmap, and reporting tied to traffic and enquiries, not vanity metrics." },
+  { q: "Do you guarantee first place on Google?", a: "No honest agency can. Google controls the results. What we guarantee is transparent work, a clear roadmap, and reporting tied to traffic and enquiries, not vanity metrics." },
   { q: "What do you need from us to start?", a: "Access to your website and analytics, plus 30 minutes to talk about your customers. We handle the research, fixes, content and reporting from there." },
 ];
 
@@ -143,7 +143,7 @@ export default function LandingPage({ dashboardImg, teamImg, magnifyImg }: Props
           Get found first. <span className="text-[var(--violet)]">Everywhere</span> people search.
         </h1>
         <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
-          We help businesses rank on Google, win the featured answer, and get cited by AI assistants — then turn that visibility into enquiries and sales.
+          We help businesses rank on Google, win the featured answer, and get cited by AI assistants, then turn that visibility into enquiries and sales.
         </p>
         <div className="rise mt-8 flex flex-wrap gap-3">
           <button type="button" onClick={() => scrollTo("builder")} className="inline-flex items-center gap-2 rounded-full bg-[var(--lime)] px-6 py-3.5 font-semibold text-[var(--bg)] transition hover:brightness-110">
@@ -233,7 +233,7 @@ export default function LandingPage({ dashboardImg, teamImg, magnifyImg }: Props
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:py-20 lg:grid-cols-2">
           <div>
             <h2 className="font-display text-[clamp(1.9rem,5.5vw,3rem)] font-bold leading-tight tracking-tight">What is page one worth to you?</h2>
-            <p className="mt-4 max-w-md leading-relaxed text-[var(--muted)]">Drag the sliders to your numbers. The chart sketches six months of compounding search growth — an illustration, not a promise.</p>
+            <p className="mt-4 max-w-md leading-relaxed text-[var(--muted)]">Drag the sliders to your numbers. The chart sketches six months of compounding search growth: an illustration, not a promise.</p>
             <div className="mt-8 space-y-6">
               {[
                 { label: "Monthly visitors today", val: visitors.toLocaleString(), min: 500, max: 50000, step: 500, v: visitors, set: setVisitors },
@@ -312,7 +312,7 @@ export default function LandingPage({ dashboardImg, teamImg, magnifyImg }: Props
       <section id="builder" className="border-y border-[var(--line)] bg-[var(--surface)]">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
           <h2 className="font-display text-[clamp(1.9rem,5.5vw,3rem)] font-bold tracking-tight">Build your growth plan</h2>
-          <p className="mt-3 max-w-lg text-[var(--muted)]">Tap what your business needs. Your plan summary updates as you go — bring it to your free audit call.</p>
+          <p className="mt-3 max-w-lg text-[var(--muted)]">Tap what your business needs. Your plan summary updates as you go. Bring it to your free audit call.</p>
           <div className="mt-9 grid gap-8 lg:grid-cols-[1.5fr_1fr]">
             <div className="grid gap-3 sm:grid-cols-2">
               {DELIVERABLES.map((d) => {
@@ -335,7 +335,7 @@ export default function LandingPage({ dashboardImg, teamImg, magnifyImg }: Props
             <aside className="h-fit rounded-3xl bg-[var(--lime)] p-6 text-[var(--bg)] lg:sticky lg:top-24" aria-label="Selected plan summary">
               <p className="font-display text-sm font-bold uppercase tracking-[0.18em]">Your plan</p>
               {picked.length === 0 ? (
-                <p className="mt-4 font-medium">Nothing selected yet — tap a card to start.</p>
+                <p className="mt-4 font-medium">Nothing selected yet. Tap a card to start.</p>
               ) : (
                 <ul className="mt-4 space-y-2.5">
                   {DELIVERABLES.filter((d) => picked.includes(d.id)).map((d) => (
@@ -357,7 +357,7 @@ export default function LandingPage({ dashboardImg, teamImg, magnifyImg }: Props
       {/* Packages */}
       <section id="packages" className="mx-auto max-w-6xl px-5 py-16 sm:py-24">
         <h2 className="font-display text-[clamp(1.9rem,5.5vw,3rem)] font-bold tracking-tight">Packages that scale with you</h2>
-        <p className="mt-3 text-[var(--muted)]">Select a package to add it to your plan summary above. Final pricing follows your free audit — no lock-in contracts.</p>
+        <p className="mt-3 text-[var(--muted)]">Select a package to add it to your plan summary above. Final pricing follows your free audit. No lock-in contracts.</p>
         <div className="mt-9 grid gap-4 md:grid-cols-3">
           {PACKAGES.map((p) => {
             const on = plan === p.id;
@@ -413,7 +413,7 @@ export default function LandingPage({ dashboardImg, teamImg, magnifyImg }: Props
         </div>
         <footer className="flex flex-wrap items-center justify-between gap-3 py-8 text-sm text-[var(--muted)]">
           <span className="font-display font-bold text-[var(--ink)]">Rank<span className="text-[var(--lime)]">Rise</span></span>
-          <span>SEO · AEO · GEO · CTR — search visibility that compounds.</span>
+          <span>SEO · AEO · GEO · CTR: search visibility that compounds.</span>
         </footer>
       </section>
       </main>

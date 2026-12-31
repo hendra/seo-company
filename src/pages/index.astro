@@ -29,8 +29,10 @@ const magnifyImg = await getImage({
   format: 'webp',
   quality: 76,
 });
+
+const ogImage = '/og-image.jpg';
 ---
-<BaseLayout>
+<BaseLayout ogImage={ogImage}>
   <link
     slot="head"
     rel="preload"

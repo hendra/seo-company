@@ -23,7 +23,7 @@
 
 ## Conventions / gotchas
 - Keep visible copy, layout, and colors unchanged unless explicitly requested. SEO/AEO/GEO/CTR work should prefer metadata, structure, schema, performance, and accessibility over text rewrites.
-- `site` is set to `https://rankrise.com` in `astro.config.mjs` and `public/robots.txt` sitemap URL matches it; update both when the real production domain is known.
+- `site` is set to the deployed Workers domain in `astro.config.mjs` and `public/robots.txt` sitemap URL matches it; update both when the real production domain is known.
 - URLs are configured slashless (`trailingSlash: 'never'` + Cloudflare `html_handling: "drop-trailing-slash"`). Preserve this when adding routes.
 - Images are passed as optimized Astro asset URLs into the React component; keep width/height/loading attributes to avoid CLS/regressions.
 - `.clippy/vfs-manifest.json` is artifact-export metadata, not app source.

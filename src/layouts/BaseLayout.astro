@@ -9,17 +9,17 @@ interface Props {
   noindex?: boolean;
 }
 
-const site = Astro.site ?? new URL('https://rankrise.com');
+const site = Astro.site ?? new URL('https://seo-company.nicholash3ndra.workers.dev');
 const {
   title = 'RankRise | SEO, AEO, GEO & CTR Agency',
   description = 'RankRise helps businesses rank on Google, win featured answers, and get cited by AI assistants, then turn that visibility into enquiries and sales.',
   canonicalPath = '/',
-  ogImage = '/assets/96ded28814f82a27-image_02e99a0b479a.webp',
+  ogImage = '/og-image.jpg',
   noindex = false,
 } = Astro.props;
 
 const canonical = new URL(canonicalPath, site).toString();
-const ogImageUrl = new URL(ogImage, site).toString();
+const ogImageUrl = ogImage ? new URL(ogImage, site).toString() : undefined;
 
 const organization = {
   '@context': 'https://schema.org',
@@ -27,7 +27,7 @@ const organization = {
   name: 'RankRise',
   url: site.toString(),
   description,
-  image: ogImageUrl,
+  ...(ogImageUrl ? { image: ogImageUrl } : {}),
   areaServed: 'Worldwide',
   serviceType: ['SEO', 'AEO', 'GEO', 'CTR optimisation'],
   knowsAbout: [
@@ -62,7 +62,7 @@ const services = {
       position: 1,
       name: 'Search Engine Optimisation',
       serviceType: 'SEO',
-      description: 'Technical fixes, keyword strategy and content built around real search intent — so your pages climb Google and stay there.',
+      description: 'Technical fixes, keyword strategy and content built around real search intent, so your pages climb Google and stay there.',
       provider: { '@type': 'Organization', name: 'RankRise' },
     },
     {
@@ -70,7 +70,7 @@ const services = {
       position: 2,
       name: 'Answer Engine Optimisation',
       serviceType: 'AEO',
-      description: 'Structured, direct answers formatted for featured snippets, voice search and AI overviews — the places clicks now start.',
+      description: 'Structured, direct answers formatted for featured snippets, voice search and AI overviews, the places clicks now start.',
       provider: { '@type': 'Organization', name: 'RankRise' },
     },
     {
@@ -117,7 +117,7 @@ const faqPage = {
       name: 'Do you guarantee first place on Google?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'No honest agency can — Google controls the results. What we guarantee is transparent work, a clear roadmap, and reporting tied to traffic and enquiries, not vanity metrics.',
+        text: 'No honest agency can. Google controls the results. What we guarantee is transparent work, a clear roadmap, and reporting tied to traffic and enquiries, not vanity metrics.',
       },
     },
     {
@@ -144,6 +144,7 @@ const faqPage = {
     <meta name="theme-color" content="#f7f8f2" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="author" content="RankRise" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -151,14 +152,14 @@ const faqPage = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content="RankRise SEO analytics dashboard showing search growth" />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta property="og:image:alt" content="RankRise SEO analytics dashboard showing search growth" />}
 
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageUrl} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
 
     <!-- Performance: fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
